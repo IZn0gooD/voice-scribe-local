@@ -12,13 +12,17 @@
   "app": {
     "windows": [
       {
-        "title": "voice-scribe-local",
-        "width": 800,
-        "height": 600
+        "title": "Voice Scribe Local",
+        "width": 420,
+        "height": 560,
+        "minWidth": 320,
+        "minHeight": 360,
+        "resizable": true,
+        "center": true
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; img-src 'self' data: asset: https://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost https://ipc.localhost"
     }
   },
   "bundle": {
@@ -30,6 +34,9 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "resources": {
+      "resources/models/": "models/"
+    }
   }
 }

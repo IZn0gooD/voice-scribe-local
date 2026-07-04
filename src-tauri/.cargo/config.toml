@@ -1,0 +1,14 @@
+# Redirige le dossier de build hors de l'arborescence du projet.
+#
+# Nécessaire sur Windows depuis l'activation de la feature `vulkan` de
+# whisper-rs : le sous-projet CMake imbriqué `ggml-vulkan/vulkan-shaders-gen`
+# génère des chemins de build très profonds (ex. .../vulkan-shaders-gen-build/
+# CMakeFiles/CMakeScratch/TryCompile-xxxx/CMakeFiles/xxx.dir/vc140.pdb).
+# Combiné à un chemin de projet déjà long (C:\Users\<user>\...\src-tauri\
+# target\release\build\...), le total dépasse la limite MAX_PATH (260
+# caractères) de Windows et le compilateur échoue avec
+# "cannot open program database". Un target-dir court résout le problème
+# sans toucher au registre système (alternative : activer
+# HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\LongPathsEnabled).
+[build]
+target-dir = "C:/vsb-voice-scribe"

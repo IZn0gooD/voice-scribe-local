@@ -1,0 +1,2 @@
+# Ne pas versionner les poids Whisper (fichiers volumineux).
+*.bin

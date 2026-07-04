@@ -10,7 +10,19 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-portable
+.portable-staging
 *.local
+
+# Rust build artifacts (plusieurs Go, régénérés par `cargo build`)
+src-tauri/target
+target
+
+# Modèles Whisper (.bin, plusieurs centaines de Mo à plusieurs Go) :
+# téléchargeables depuis l'app (bouton "Modèle") ou via build-portable.ps1,
+# ne doivent pas être committés.
+models/*.bin
+models/**/*.bin
 
 # Editor directories and files
 .vscode/*

@@ -19,11 +19,35 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 whisper-rs = "0.16.0"
 hound = "3.5.1"
-anyhow = "1.0.102"
-thiserror = "2.0.18"
+tauri-plugin-fs = "2"
+cpal = "0.15"
+rubato = { version = "0.16", default-features = false, features = ["fft_resampler"] }
+tauri-plugin-global-shortcut = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util = "0.3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+screencapturekit = { version = "0.3", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = { version = "0.8", optional = true }
+
+# Accélération GPU via le backend Vulkan de ggml/whisper.cpp. Vulkan est
+# supporté par AMD, NVIDIA et Intel (contrairement à `cuda`, réservé à
+# NVIDIA) : une seule feature couvre tous les GPU de bureau courants.
+# Scopé à Windows car non testé/vérifié sur macOS (Metal est le backend
+# natif là-bas) ni Linux (nécessite le Vulkan SDK ou les paquets driver
+# adéquats côté CI/dev, à valider avant d'étendre).
+[target.'cfg(windows)'.dependencies]
+whisper-rs = { version = "0.16.0", features = ["vulkan"] }
+
+[features]
+default = []
+system-macos = ["dep:screencapturekit"]
+system-linux = ["dep:pipewire"]
 
